@@ -1,0 +1,229 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+:root{
+    --plum:#2F2131;
+    --plum-rich:#2F2131;
+    --gold:#2F2131;
+}
+
+/* Floating Glass Navigation */
+.bottom-nav{
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:12px;
+
+    max-width:656px;
+    margin:auto;
+
+    height:78px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    border-radius:34px;
+
+    background:
+        linear-gradient(
+            165deg,
+            rgba(47,33,49,.64) 0%,
+            rgba(47,33,49,.46) 100%
+        );
+
+    border:1px solid rgba(255,255,255,.42);
+    border-top-color:rgba(255,255,255,.68);
+
+    box-shadow:
+        0 20px 44px -6px rgba(47,33,49,.36),
+        inset 0 1.5px 1px rgba(255,255,255,.56),
+        inset 0 -1.5px 2px rgba(255,255,255,.28);
+
+    backdrop-filter:blur(26px) saturate(230%);
+    -webkit-backdrop-filter:blur(26px) saturate(230%);
+
+    z-index:9999;
+}
+
+/* Menu Item */
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    min-width:68px;
+    padding:8px 10px;
+
+    border-radius:22px;
+
+    color:rgba(255,255,255,.88);
+
+    text-shadow:
+        0 1px 3px rgba(47,33,49,.55);
+
+    font-size:11px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:all .25s ease;
+}
+
+.nav-item i{
+    font-size:20px;
+    margin-bottom:4px;
+    color:inherit;
+}
+
+.nav-item:hover{
+    transform:translateY(-1px);
+}
+
+.nav-item.active{
+    color:#FFFFFF;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(47,33,49,.45),
+            rgba(255,255,255,.22)
+        );
+
+    border:1px solid rgba(255,255,255,.46);
+
+    box-shadow:
+        0 4px 12px rgba(47,33,49,.24),
+        inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.nav-item.active i{
+    color:#FFFFFF;
+}
+
+/* Center QR Button */
+.center-btn{
+    position:absolute;
+    top:-26px;
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(47,33,49,.90) 0%,
+            rgba(47,33,49,.82) 100%
+        );
+
+    border:2px solid #FFFFFF;
+
+    color:#FFFFFF;
+
+    box-shadow:
+        0 12px 26px rgba(47,33,49,.45),
+        0 0 0 3px rgba(255,255,255,.32),
+        inset 0 1.5px 1.5px rgba(255,255,255,.52);
+
+    backdrop-filter:blur(18px) saturate(200%);
+    -webkit-backdrop-filter:blur(18px) saturate(200%);
+
+    transition:all .25s ease;
+}
+
+.center-btn:hover{
+    transform:translateY(-2px) scale(1.04);
+}
+
+.center-btn svg{
+    fill:#FFFFFF;
+    width:30px;
+    height:30px;
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+    .bottom-nav{
+        left:8px;
+        right:8px;
+        height:74px;
+    }
+
+    .nav-item{
+        min-width:56px;
+        font-size:10px;
+    }
+
+    .nav-item i{
+        font-size:18px;
+    }
+
+    .center-btn{
+        width:58px;
+        height:58px;
+        top:-22px;
+    }
+
+    .center-btn svg{
+        width:28px;
+        height:28px;
+    }
+}
+</style>
+
+<div class="bottom-nav">
+
+    <!-- Home -->
+    <div
+        class="nav-item <?php echo ($active == 'dashboard') ? 'active' : ''; ?>"
+        onclick="window.location='dashboard.php'">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </div>
+
+    <!-- Attendance -->
+    <div
+        class="nav-item <?php echo ($active == 'absen') ? 'active' : ''; ?>"
+        onclick="window.location='absen.php'">
+        <i class="fas fa-clock"></i>
+        <span>Absen</span>
+    </div>
+
+    <!-- QR Button -->
+    <div class="center-btn" onclick="openCamera()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M3 3v8h8V3H3zm2 2h4v4H5V5zm6 6v8h8v-8h-8zm2 2h4v4h-4v-4zm-2 8h2v2h-2zm4 0h2v2h-2zM3 13h2v2H3zm0 4h2v2H3zm4-4h2v2H7zm0 4h2v2H7z"/>
+        </svg>
+    </div>
+
+    <!-- Location -->
+    <div
+        class="nav-item <?php echo ($active == 'location') ? 'active' : ''; ?>"
+        onclick="window.location='location.php'">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Lokasi</span>
+    </div>
+
+    <!-- Profile -->
+    <div
+        class="nav-item <?php echo ($active == 'profile') ? 'active' : ''; ?>"
+        onclick="window.location='profile.php'">
+        <i class="fas fa-user"></i>
+        <span>Profil</span>
+    </div>
+
+</div>
+
+<script>
+function openCamera() {
+    window.location.href = "camera_qr.php";
+}
+</script>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Talisman Employee Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --plum:#2F2131;
+    --plum-rich:#2F2131;
+    --gold:#2F2131;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    height:100%;
+    margin:0;
+}
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    background:
+      radial-gradient(circle at 86% 5%, rgba(47,33,49,.22), transparent 38%),
+      radial-gradient(circle at 14% 16%, rgba(47, 33, 49, 0.14), transparent 36%),
+      radial-gradient(circle at 18% 58%, rgba(47,33,49,.14), transparent 44%),
+      radial-gradient(circle at 82% 88%, rgba(47,33,49,.24), transparent 42%),
+      linear-gradient(
+          165deg,
+          #FFFFFF 0%,
+          #FFFFFF 55%,
+          #FFFFFF 100%
+      );
+}
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    top:-120px;
+    left:-120px;
+
+    border-radius:50%;
+
+    background:
+        rgba(47,33,49,.20);
+
+    filter:blur(90px);
+}
+
+body::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    bottom:-140px;
+    right:-140px;
+
+    border-radius:50%;
+
+    background:
+        rgba(47, 33, 49, .18);
+
+    filter:blur(90px);
+}
+
+.login-wrapper{
+
+    position:relative;
+
+    z-index:10;
+
+    width:100%;
+    max-width:450px;
+
+    padding:20px;
+}
+
+.glass-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:38px;
+
+    padding:40px 30px 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.48),
+            rgba(255,255,255,.12)
+        );
+
+    border:1px solid rgba(255,255,255,.75);
+
+    box-shadow:
+        0 30px 60px rgba(47,33,49,.14),
+        inset 0 1px 1px rgba(255,255,255,.95);
+
+    backdrop-filter:
+        blur(30px)
+        saturate(220%);
+
+    -webkit-backdrop-filter:
+        blur(30px)
+        saturate(220%);
+}
+
+.glass-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.30),
+            transparent 30%
+        );
+
+    pointer-events:none;
+}
+
+.logo-circle{
+
+    width:84px;
+    height:84px;
+
+    margin:auto auto 16px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#fff;
+
+    border:2px solid rgba(47,33,49,.55);
+
+    box-shadow:0 10px 24px rgba(47,33,49,.14);
+
+    overflow:hidden;
+}
+
+.logo-circle img{
+    display:block;
+    width:100%;
+    height:100%;
+    padding:6px;
+    object-fit:contain;
+}
+
+.company-title{
+
+    margin:0;
+
+    text-align:center;
+
+    color:var(--plum);
+
+    font-size:3rem;
+
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.company-subtitle{
+
+    margin-top:8px;
+    margin-bottom:28px;
+
+    text-align:center;
+
+    color:#6E6872;
+
+    line-height:1.7;
+}
+
+.liquid-input{
+
+    position:relative;
+
+    margin-bottom:16px;
+}
+
+.liquid-input i{
+
+    position:absolute;
+
+    left:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#857D8B;
+
+    z-index:3;
+}
+
+.liquid-input input{
+
+    width:100%;
+
+    height:58px;
+
+    padding-left:50px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.85);
+
+    background:
+        rgba(255,255,255,.25);
+
+    color:var(--plum);
+
+    font-size:15px;
+
+    backdrop-filter:
+        blur(18px)
+        saturate(180%);
+
+    -webkit-backdrop-filter:
+        blur(18px)
+        saturate(180%);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.95),
+        0 8px 18px rgba(47,33,49,.05);
+
+    outline:none;
+}
+
+.liquid-input input::placeholder{
+    color:#847E88;
+}
+
+.liquid-input input:focus{
+
+    border-color:var(--gold);
+
+    box-shadow:
+        0 0 0 5px rgba(47,33,49,.10),
+        inset 0 1px 1px rgba(255,255,255,.95);
+}
+
+.btn-login{
+
+    width:100%;
+    height:58px;
+
+    margin-top:10px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:22px;
+
+    color:white;
+
+    font-size:15px;
+    font-weight:700;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(47,33,49,.95),
+        rgba(47,33,49,.82)
+      );
+
+    border:2px solid #FFFFFF;
+
+    box-shadow:
+        0 12px 26px rgba(47,33,49,.18),
+        inset 0 1px 1px rgba(255,255,255,.35);
+
+    transition:.25s;
+}
+
+.btn-login:hover{
+    transform:translateY(-2px);
+}
+
+.footer{
+
+    margin-top:18px;
+
+    text-align:center;
+
+    color:#7B7382;
+
+    font-size:12px;
+}
+
+.version{
+    margin-top:8px;
+}
+
+@media(max-width:480px){
+
+    .glass-card{
+        padding:32px 22px 24px;
+    }
+
+    .company-title{
+        font-size:2.5rem;
+    }
+
+    .logo-circle{
+        width:78px;
+        height:78px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="glass-card">
+
+        <div class="logo-circle">
+
+            <img
+            src="https://talisman.co.id/assets/img/logo-mark.png"
+            alt="Talisman">
+
+        </div>
+
+        <h1 class="company-title">
+            Talisman
+        </h1>
+
+        <div class="company-subtitle">
+            PT. Talisman Insurance Brokers
+            <br>
+            Employee Mobile Portal
+        </div>
+
+        <form
+            method="POST"
+            action="login.php">
+
+            <div class="liquid-input">
+
+                <i class="fas fa-envelope"></i>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    required>
+
+            </div>
+
+            <div class="liquid-input">
+
+                <i class="fas fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required>
+
+            </div>
+
+            <button
+                class="btn-login"
+                type="submit">
+
+                <i class="fas fa-right-to-bracket"></i>
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="footer">
+
+            PT. Talisman Insurance Brokers
+
+            <div class="version">
+                Version 1.0
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
